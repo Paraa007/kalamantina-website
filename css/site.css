@@ -1,5 +1,5 @@
 /*
-  KALAMANTINA: Gestaltung für alle drei Seiten.
+  KALAMANTINA: Gestaltung für alle Seiten, deutsch und englisch.
   Reines CSS ohne fremde Quellen. Keine Web-Schriften, keine Importe, keine externen Bilder.
   Farben: Schwarz für Text, Weiß als Grund, Orange als einzige Akzentfarbe.
   Grün nur für den Hover von Links und den feinen Strich über "Kontakt".
@@ -83,18 +83,48 @@ a:focus-visible {
   border-radius: 2px;
 }
 
-/* Kopf */
+/* Kopf: Logo links, Sprachwechsel rechts, auf derselben Grundlinie. Bricht nie um. */
 .site-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
   padding: clamp(1.25rem, 3vw, 2rem) var(--rand);
 }
 
+/* min-width: 0 lässt das Logo schrumpfen, falls es einmal sehr eng wird. */
 .brand {
   display: inline-block;
+  min-width: 0;
   text-decoration: none;
 }
 
 .brand img {
   width: clamp(7.5rem, 6.25rem + 4vw, 9.5rem);
+}
+
+/* Sprachwechsel DE und EN. Die aktive Sprache ist fett, wie die aktive Seite im Fuß.
+   Der negative Rand rechts setzt "EN" bündig an den Seitenrand, die Klickfläche bleibt groß. */
+.lang-switch {
+  flex: none;
+  margin-right: -0.5rem;
+}
+
+.lang-switch ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lang-switch a {
+  display: block;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.lang-switch a[aria-current="true"] {
+  font-weight: 600;
 }
 
 /* Inhalt */
